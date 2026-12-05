@@ -348,37 +348,35 @@ h3 { font-size: 22px; }
   z-index: 2;
 }
 
-.avatar-photo-1 { animation: avatarFade1 18s ease-in-out infinite; }
-.avatar-photo-3 { animation: avatarFade3 18s ease-in-out infinite; object-position: top; }
-.avatar-photo-4 { animation: avatarFade4 18s ease-in-out infinite; object-position: top; }
+/* ccc1 → ccc2 → ccc3 → ccc4 → ccc5 → (ccc1に戻る)を無限ループでクロスフェード
+   1枚あたり6秒 × 5枚 = 30秒周期。各写真は同じキーフレームを6秒ずつずらして使う
+   (前の写真のフェードアウトと次の写真のフェードインが同じ0.9秒間に重なる) */
+.avatar-photo {
+  opacity: 0;
+  animation: avatarFade 30s ease-in-out infinite;
+}
+.avatar-photo-1 { animation-delay: -0.9s; }
+.avatar-photo-2 { animation-delay: 5.1s; }
+.avatar-photo-3 { animation-delay: 11.1s; }
+.avatar-photo-4 { animation-delay: 17.1s; }
+.avatar-photo-5 { animation-delay: 23.1s; }
 
-/* ccc1 → ccc2 → ccc3 → (ccc1に戻る)を無限ループでクロスフェード */
-@keyframes avatarFade1 {
-  0%   { opacity: 1; }
-  30%  { opacity: 1; }
-  33%  { opacity: 0; }
-  97%  { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes avatarFade3 {
+@keyframes avatarFade {
   0%   { opacity: 0; }
-  30%  { opacity: 0; }
-  33%  { opacity: 1; }
-  63%  { opacity: 1; }
-  66%  { opacity: 0; }
+  3%   { opacity: 1; }
+  20%  { opacity: 1; }
+  23%  { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes avatarFade4 {
-  0%   { opacity: 0; }
-  63%  { opacity: 0; }
-  66%  { opacity: 1; }
-  97%  { opacity: 1; }
-  100% { opacity: 0; }
-}
+
+/* 顔が切れないよう、写真ごとに表示位置を調整(縦長の写真を4:5の枠に収めるため) */
+.avatar-photo-2,
+.avatar-photo-4 { object-position: top; }
+.avatar-photo-5 { object-position: 50% 60%; }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-photo-1, .avatar-photo-3, .avatar-photo-4 { animation: none; }
-  .avatar-photo-3, .avatar-photo-4 { opacity: 0; }
+  .avatar-photo { animation: none; }
+  .avatar-photo-1 { opacity: 1; }
 }
 
 .about-text p {
