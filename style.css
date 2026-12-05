@@ -693,15 +693,6 @@ h3 { font-size: 22px; }
   line-height: 1.4;
   margin-bottom: 56px;
 }
-.contact-headline a {
-  border-bottom: 2px solid var(--fg);
-  padding-bottom: 4px;
-  font-style: italic;
-  font-weight: 400;
-  transition: opacity 0.2s var(--easing);
-}
-.contact-headline a:hover { opacity: 0.6; }
-.mobile-break { display: none; }
 
 .contact-grid {
   display: grid;
@@ -748,7 +739,10 @@ footer {
 
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 860px) {
-  .mobile-break { display: initial; }
+  /* 「ありがとうございます。」(11文字)が左右余白40pxの幅に1行で収まる大きさにする */
+  .contact-headline {
+    font-size: min(clamp(34px, 6vw, 76px), calc((100vw - 80px) / 11));
+  }
 
   nav {
     padding: 14px 20px;
