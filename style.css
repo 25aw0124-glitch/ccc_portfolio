@@ -300,8 +300,11 @@ h3 { font-size: 22px; }
 .marquee-track {
   display: flex;
   gap: 60px;
+  /* -50% の移動がちょうど1周分になるよう、幅を内容に合わせ、末尾にgap分の余白を足す */
+  width: max-content;
+  padding-right: 60px;
   white-space: nowrap;
-  animation: scroll 30s linear infinite;
+  animation: scroll 45s linear infinite;
   font-size: 14px;
   color: var(--fg-muted);
   letter-spacing: 0.06em;
@@ -587,6 +590,7 @@ h3 { font-size: 22px; }
 .skill-group:nth-child(3n) { border-right: none; }
 .skill-group:not(:first-child) { padding-left: 32px; }
 
+.skill-group h4 .nowrap { display: inline-block; }
 .skill-group h4 {
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -662,9 +666,16 @@ h3 { font-size: 22px; }
   border-bottom: none;
   border-right: 1px solid rgba(255, 255, 255, 0.14);
   padding: 28px 32px;
+  /* 見出しが2行に折り返しても、同じ行のリスト開始位置が揃うようにする */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
 }
 #skills .skill-group:nth-child(3n) { border-right: none; }
 #skills .skill-group:not(:first-child) { padding-left: 32px; }
+/* 6グループ(3列×2行)になったので、1行目と2行目の間に区切り線を入れる */
+#skills .skill-group:nth-child(-n+3) { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 #skills .skill-group h4 {
   color: rgba(255, 255, 255, 0.55);
 }
